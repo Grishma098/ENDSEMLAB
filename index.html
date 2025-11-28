@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Pagination</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .student-list {
+            margin-bottom: 20px;
+        }
+        .student {
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        .pagination-btns button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+            border-radius: 4px;
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Paginate Student Records</h2>
+
+    <div class="student-list" id="studentList"></div>
+
+    <div class="pagination-btns">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <script>
+        // Sample data: 50 student names
+        const students = [];
+        for (let i = 1; i <= 50; i++) {
+            students.push("Student " + i);
+        }
+
+        const studentsPerPage = 10;
+        let currentPage = 1;
+
+        function displayStudents() {
+            const listContainer = document.getElementById("studentList");
+            listContainer.innerHTML = "";
+
+            const start = (currentPage - 1) * studentsPerPage;
+            const end = start + studentsPerPage;
+
+            const studentsToDisplay = students.slice(start, end);
+
+            studentsToDisplay.forEach(student => {
+                const div = document.createElement("div");
+                div.className = "student";
+                div.textContent = student;
+                listContainer.appendChild(div);
+            });
+        }
+
+        document.getElementById("prevBtn").addEventListener("click", () => {
+            if (currentPage > 1) {
+                currentPage--;
+                displayStudents();
+            }
+        });
+
+        document.getElementById("nextBtn").addEventListener("click", () => {
+            if (currentPage * studentsPerPage < students.length) {
+                currentPage++;
+                displayStudents();
+            }
+        });
+
+        displayStudents();
+    </script>
+
+</body>
+</html>
